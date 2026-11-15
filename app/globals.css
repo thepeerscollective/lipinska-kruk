@@ -304,3 +304,31 @@ details.qa p{padding:0 0 18px;max-width:680px}
 .calc .res .b-line:hover{background:var(--paper);color:var(--green)}
 .calc .res .row{flex-direction:column;align-items:stretch}
 .calc .res .btn{justify-content:center}
+
+/* hero v3: headline + clause translator */
+.hero .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero .hgrid h1{font-size:clamp(40px,min(4.6vw,9vh),96px)}
+.clause{margin:0;display:flex;flex-direction:column;gap:12px}
+.ctabs{display:flex;gap:0;border-bottom:1px solid var(--ink)}
+.ctabs button{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:9px 12px;border:0;background:none;cursor:pointer;color:#6b6b63;border-bottom:3px solid transparent;margin-bottom:-1px}
+.ctabs button.on{color:var(--ink);border-color:var(--green)}
+.cpaper{background:#FFFDF7;padding:clamp(16px,3vh,30px) clamp(18px,2.2vw,30px);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(20,20,20,.35);min-height:clamp(170px,30vh,260px)}
+.cpaper .m{font-size:10px;margin-bottom:clamp(8px,1.6vh,14px)}
+.ctext{font-family:var(--disp);font-size:clamp(19px,min(1.9vw,3.6vh),28px);line-height:1.38;margin:0}
+.ctext mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 #EFE2B8;transition:box-shadow .3s}
+.ctext .pp{display:none}
+.ctext.pl mark{box-shadow:inset 0 -.32em 0 var(--note)}
+.ctext.pl .lg{display:none}
+.ctext.pl .pp{display:inline;font-family:var(--text);font-style:italic;color:var(--green);animation:ink .45s ease}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.cflip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-family:var(--mono);font-size:12px;color:#8a8a80;padding:4px 0}
+.cflip span.on{color:var(--ink)}
+.cflip i{width:38px;height:20px;border-radius:10px;background:var(--green);position:relative}
+.cflip i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--paper);transition:transform .25s}
+.cflip[aria-pressed="true"] i::after{transform:translateX(18px)}
+@media (max-width:900px){.hero .hgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ctext.pl .pp{animation:none}}
+.hero .hgrid .row{flex-wrap:nowrap;gap:10px}
+.hero .hgrid .btn{padding:13px 15px;font-size:12px}
+.cnote{font-family:var(--text);font-style:italic;font-size:14px;color:var(--grey);margin:0}
+@media (max-width:520px){.hero .hgrid .row{flex-wrap:wrap}}

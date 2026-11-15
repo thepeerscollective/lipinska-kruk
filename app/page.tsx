@@ -2,6 +2,7 @@ import { href } from '@/lib/base';
 import { SPECS, STEPS, PARTNERS, CASES } from '@/lib/data';
 import { Img, Lines, Note, SecHead } from '@/components/ui';
 import Letter from '@/components/Letter';
+import Clause from '@/components/Clause';
 
 const TOC: [string, string, string, string][] = [
   ['§ 2', 'W czym pomagamy', '/specjalizacje/', 'str. 2'],
@@ -17,19 +18,21 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="doc">
-          <div className="main">
-            <p className="m">Kancelaria adwokacka · Kraków · od 2009</p>
-            <span className="par" style={{ marginTop: 'clamp(12px,2.6vh,28px)' }}>§ 1.</span>
-            <Lines as="h1" className="in" lines={['Prawo,', 'napisane tak, żeby', 'dało się je', <em key="e">przeczytać.</em>]} />
-            <p className="lead">Rozwody, spadki, umowy, spory z pracodawcą. Prowadzimy sprawy ludzi, nie korporacji, więc tłumaczymy każde pismo, zanim je podpiszesz.</p>
-            <div className="row">
-              <a className="btn b-green" href={href('/kontakt/')}>Umów bezpłatną rozmowę</a>
-              <a className="btn b-line" href={href('/kalkulator/')}>Policz koszt sprawy</a>
+          <div className="main hgrid">
+            <div className="htext">
+              <p className="m">Kancelaria adwokacka · Kraków · od 2009</p>
+              <span className="par" style={{ marginTop: 'clamp(10px,2vh,22px)' }}>§ 1.</span>
+              <Lines as="h1" className="in" lines={['Prawo,', 'napisane tak,', 'żeby dało się je', <em key="e">przeczytać.</em>]} />
+              <p className="lead">Rozwody, spadki, umowy, spory z pracodawcą. Prowadzimy sprawy ludzi, nie korporacji, więc tłumaczymy każde pismo, zanim je podpiszesz.</p>
+              <div className="row">
+                <a className="btn b-green" href={href('/kontakt/')}>Umów bezpłatną rozmowę</a>
+                <a className="btn b-line" href={href('/kalkulator/')}>Policz koszt sprawy</a>
+              </div>
             </div>
+            <Clause />
           </div>
           <aside className="side">
             <div className="note wr in"><span className="m">Po ludzku</span>Jesteśmy kancelarią dla osób prywatnych. Pierwsza rozmowa trwa 30 minut i nic nie kosztuje. Po niej wiesz, czy masz sprawę i ile to może kosztować.</div>
-            <div className="note fn wr in"><span className="m">Przypis ¹</span>„Sp.p.” to spółka partnerska. Znaczy tyle, że prowadzą ją dwie osoby i obie odpowiadają za Twoją sprawę.</div>
             <Img n="p01" alt="Biurko kancelarii: akta, mosiężna lampa, okno na ulicę Wielopole" />
             <p className="cap" style={{ marginTop: -6 }}>P01 · biurko kancelarii, okno na Wielopole</p>
           </aside>
