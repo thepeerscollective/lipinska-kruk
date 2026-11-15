@@ -7,8 +7,8 @@ const HOW = ['W kancelarii', 'Telefonicznie', 'Online (wideo)'];
 
 /** The request for a first talk. Two minutes, nothing to sign. */
 export default function ContactForm() {
-  const [topic, setTopic] = useState('rodzina');
-  const [how, setHow] = useState(0);
+  const [topic, setTopic] = useState('');
+  const [how, setHow] = useState<number | null>(null);
   const [urgent, setUrgent] = useState(false);
   const [note, setNote] = useState('');
   const [sent, setSent] = useState(false);
@@ -22,7 +22,7 @@ export default function ContactForm() {
     <div className="bill" style={{ padding: 'clamp(20px,4vh,40px)' }}>
       <p className="m">Wniosek przyjęty</p>
       <h2 style={{ margin: '10px 0 14px' }}>Dziękujemy. <em>Oddzwonimy w ciągu 4 godzin.</em></h2>
-      <p>Zaproponujemy dwa terminy do wyboru{urgent ? ', w tym jutrzejszy' : ''}. {HOW[how] === 'Online (wideo)' ? 'Link do rozmowy wyślemy SMS-em.' : ''}</p>
+      <p>Zaproponujemy dwa terminy do wyboru{urgent ? ', w tym jutrzejszy' : ''}. {how !== null && HOW[how] === 'Online (wideo)' ? 'Link do rozmowy wyślemy SMS-em.' : ''}</p>
     </div>
   );
   return (
@@ -33,8 +33,8 @@ export default function ContactForm() {
         <div className="field"><label htmlFor="t">Telefon</label><input id="t" className="input" type="tel" required autoComplete="tel" /></div>
       </div>
       <div className="field"><label htmlFor="e">E-mail</label><input id="e" className="input" type="email" autoComplete="email" /></div>
-      <div className="field"><span className="lbl">Czego dotyczy sprawa?</span><div className="chips">{TOPICS.map(([k, l]) => <button type="button" key={k} className="chip" aria-pressed={topic === k} onClick={() => setTopic(k)}>{l}</button>)}</div></div>
-      <div className="field"><span className="lbl">Jak chcesz rozmawiać?</span><div className="chips">{HOW.map((l, i) => <button type="button" key={l} className="chip" aria-pressed={how === i} onClick={() => setHow(i)}>{l}</button>)}</div></div>
+      <div className="field"><span className="lbl">Czego dotyczy sprawa?</span><div className="chips">{TOPICS.map(([k, l]) => <button type="button" key={k} className="chip" aria-pressed={topic === k} onClick={() => setTopic(topic === k ? '' : k)}>{l}</button>)}</div></div>
+      <div className="field"><span className="lbl">Jak chcesz rozmawiać?</span><div className="chips">{HOW.map((l, i) => <button type="button" key={l} className="chip" aria-pressed={how === i} onClick={() => setHow(how === i ? null : i)}>{l}</button>)}</div></div>
       <div className="field"><label htmlFor="d">Kilka zdań o sprawie (opcjonalnie)</label><textarea id="d" className="input" rows={3} placeholder="np. „Dostałem wypowiedzenie 10 dni temu, nie podali przyczyny”" value={note} onChange={e => setNote(e.target.value)} /></div>
       <label className="check"><input type="checkbox" checked={urgent} onChange={e => setUrgent(e.target.checked)} />Sprawa jest pilna, biegnie termin</label>
       <label className="check"><input type="checkbox" required />Zgadzam się na kontakt w sprawie rozmowy. Dane przetwarzamy tylko w tym celu.</label>

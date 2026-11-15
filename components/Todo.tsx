@@ -3,7 +3,7 @@ import { useState } from 'react';
 const ITEMS = ['odpis skrócony aktu małżeństwa', 'odpisy aktów urodzenia dzieci', 'zaświadczenie o zarobkach (Twoje)', 'wyciągi z konta z ostatnich 3 miesięcy', 'lista stałych kosztów dzieci: szkoła, zajęcia, leki', 'jeśli są: umowy majątkowe, akty notarialne'];
 /** A checklist you can tick off while you gather papers. */
 export default function Todo() {
-  const [done, setDone] = useState<boolean[]>([true, true, false, false, false, false]);
+  const [done, setDone] = useState<boolean[]>([false, false, false, false, false, false]);
   const n = done.filter(Boolean).length;
   return (
     <>

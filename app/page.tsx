@@ -1,8 +1,9 @@
 import { href } from '@/lib/base';
 import { SPECS, STEPS, PARTNERS, CASES } from '@/lib/data';
 import { Img, Lines, Note, SecHead } from '@/components/ui';
-import Letter from '@/components/Letter';
 import Clause from '@/components/Clause';
+import Calculator from '@/components/Calculator';
+import Deadline from '@/components/Deadline';
 
 const TOC: [string, string, string, string][] = [
   ['§ 2', 'W czym pomagamy', '/specjalizacje/', 'str. 2'],
@@ -69,16 +70,7 @@ export default function Home() {
         <div className="doc">
           <div className="main">
             <SecHead par="§ 3." lines={['Ile to kosztuje.']}><p className="lead" style={{ marginTop: 12, color: '#D8E2DA' }}>Pytanie, które każdy chce zadać, a mało kto zadaje. Odpowiadamy przed podpisaniem pełnomocnictwa.</p></SecHead>
-            <div className="bill rv">
-              <p className="m">Kalkulator · przykład</p>
-              <h3 style={{ margin: '6px 0 10px' }}>Rozwód bez orzekania o winie, bez sporu o dzieci</h3>
-              <table><tbody>
-                <tr><td>Wynagrodzenie kancelarii<span className="m">ryczałt za całą sprawę</span></td><td className="v">3 500 zł</td></tr>
-                <tr><td>Opłata sądowa<span className="m">płacisz sądowi, nie nam</span></td><td className="v">600 zł</td></tr>
-                <tr><td>Odpis wyroku<span className="m">niezbędny do USC</span></td><td className="v">20 zł</td></tr>
-                <tr className="sum"><td>Razem<span className="m">czas: 3–6 miesięcy · zwykle 1 rozprawa</span></td><td className="v">4 120 zł</td></tr>
-              </tbody></table>
-            </div>
+            <div className="rv"><Calculator mini /></div>
           </div>
           <aside className="side" style={{ justifyContent: 'center' }}>
             <div className="note wr rv"><span className="m">Po ludzku</span>Ryczałt znaczy: jedna cena za całość. Nie płacisz osobno za każdy telefon czy pismo.</div>
@@ -92,9 +84,11 @@ export default function Home() {
         <div className="doc">
           <div className="main">
             <SecHead par="§ 4." lines={['Jak pracujemy.']} />
-            <div className="steps">{STEPS.map(s => <div className="st" key={s.n}><span className="m">{s.n}</span><h3>{s.t}</h3><p className="grey">{s.d}</p></div>)}</div>
+            <ol className="tline">{STEPS.map((s, i) => <li className="rv" key={s.n} style={{ transitionDelay: `${i * 90}ms` }}><span className="tn">{i + 1}</span><span className="m">{['dzień 1', 'w tygodniu', 'od 2 tygodnia', 'koniec'][i]}</span><h3>{s.t}</h3><p className="grey">{s.d}</p></li>)}</ol>
           </div>
           <aside className="side" style={{ justifyContent: 'center' }}>
+            <Img n="p04" alt="Dwie filiżanki kawy na biurku kancelarii, obok akta" />
+            <p className="cap" style={{ marginTop: -6 }}>P04 · tak zaczyna się każda pierwsza rozmowa</p>
             <Note>Po każdej rozprawie dostajesz e-mail: co się wydarzyło, co dalej, czy musisz coś zrobić. Trzy zdania, bez łaciny.</Note>
           </aside>
         </div>
@@ -119,7 +113,7 @@ export default function Home() {
         <div className="doc">
           <div className="main">
             <SecHead par="§ 6." lines={['Sprawy, które się udały.']} />
-            {CASES.slice(0, 3).map(c => <div className="case" key={c.sig}><h3>{c.t}</h3><div><p className="res">{c.res}</p><p className="m" style={{ marginTop: 4 }}>{c.time}</p></div></div>)}
+            <div className="cbig">{CASES.slice(0, 3).map(c => <article className="rv" key={c.sig}><p className="res">{c.res}</p><h3>{c.t}</h3><p className="m">{c.time} · {c.sig}</p></article>)}</div>
           </div>
           <aside className="side" style={{ justifyContent: 'center' }}>
             <Note label="Zastrzeżenie">Opisujemy sprawy za zgodą klientów i bez nazwisk. Każda sprawa jest inna, więc to nie obietnica, tylko przykład.</Note>
@@ -136,12 +130,24 @@ export default function Home() {
             <div className="row" style={{ marginTop: 'clamp(16px,3vh,32px)' }}><a className="btn b-green" href={href('/kontakt/')}>Wybierz termin rozmowy</a><a className="btn b-line" href="tel:+48122222222">+48 12 222 22 22</a></div>
           </div>
           <aside className="side" style={{ justifyContent: 'center' }}>
+            <Img n="p08" alt="Wejście do kamienicy przy Wielopolu 8" />
+            <p className="cap" style={{ marginTop: -6 }}>P08 · Wielopole 8, brama od ulicy</p>
             <div className="sign rv"><span className="name wr">A. Lipińska</span><span className="m" style={{ marginTop: 8 }}>Podpis · adw. Anna Lipińska</span><span className="quote" style={{ marginTop: 18 }}>Kraków, dnia 14 listopada 2026 r.</span></div>
           </aside>
         </div>
       </section>
 
-      <section className="sec" id="pismo"><Letter /></section>
+      <section className="sec" id="pismo">
+        <div className="doc">
+          <div className="main">
+            <SecHead par="§ 8." lines={['Dostałeś pismo z sądu?', <em key="e">Policz, ile masz czasu.</em>]} />
+            <Deadline />
+          </div>
+          <aside className="side" style={{ justifyContent: 'center' }}>
+            <Note label="Przypis ³">Termin liczy się od dnia odbioru, nie od daty na piśmie. Jeśli listu nie odebrałeś, po 14 dniach od awizo sąd uznaje go za doręczony.</Note>
+          </aside>
+        </div>
+      </section>
     </>
   );
 }
