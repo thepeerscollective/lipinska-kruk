@@ -1,36 +1,31 @@
 import type { Metadata } from 'next';
-import { CASES } from '@/lib/data';
-import { Lines, Note } from '@/components/ui';
+import { AREAS } from '@/lib/data';
+import { href } from '@/lib/base';
 
-export const metadata: Metadata = { title: 'Sprawy, które się udały' };
+export const metadata: Metadata = { title: 'Sprawy, które prowadzimy', description: 'Rozwody, alimenty, spadki, zachowek, prawo pracy, umowy deweloperskie, nakazy zapłaty i komornik. Terminy, ceny i przykładowe sprawy.' };
 
-export default function Cases() {
+export default function Areas() {
   return (
     <>
-      <section className="sec" style={{ borderTop: 0 }}>
-        <div className="doc">
-          <div className="main"><span className="par">§ 6.</span><Lines as="h1" className="in h2" lines={['Sprawy,', <em key="e">które się udały.</em>]} /></div>
-          <aside className="side" style={{ justifyContent: 'flex-end' }}><Note>Opisujemy je za zgodą klientów, bez nazwisk i z kilkoma zmienionymi szczegółami.</Note></aside>
-        </div>
-      </section>
-      {CASES.map((c, i) => (
-        <section className="sec" key={c.sig} style={{ paddingTop: 'clamp(24px,5vh,56px)', paddingBottom: 'clamp(24px,5vh,56px)', ...(i % 2 ? { background: 'var(--paper)' } : {}) }}>
-          <div className="doc">
-            <div className="main" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 220px', gap: 'clamp(20px,3vw,44px)' }}>
-              <div>
-                <p className="m">{c.sig}</p>
-                <h2 className="h3" style={{ fontSize: 'clamp(26px,5vh,40px)', margin: '8px 0 14px' }}>{c.t}</h2>
-                <p style={{ maxWidth: 620 }}>{c.d}</p>
-              </div>
-              <dl>
-                <dt className="m">Wynik</dt><dd className="res" style={{ fontFamily: 'var(--disp)', fontSize: 'clamp(26px,5vh,36px)', color: 'var(--green)', lineHeight: 1.1, margin: '4px 0 16px' }}>{c.res}</dd>
-                <dt className="m">Czas</dt><dd style={{ fontFamily: 'var(--disp)', fontSize: 22, marginTop: 4 }}>{c.time}</dd>
-              </dl>
+      <section className="page-head"><div className="wrap ph-in">
+        <h1>Sprawy, które prowadzimy</h1>
+        <p className="lead">Pięć rodzajów spraw, w których dobrze znamy sądy i drobny druk. Przy każdej: termin, który ludzie przegapiają, cena od której zaczynamy i jedna sprawa z ostatnich lat.</p>
+      </div></section>
+      <section className="sec"><div className="wrap">
+        {AREAS.map(a => (
+          <article key={a.slug} id={a.slug} className="area">
+            <h2>{a.title}</h2>
+            <ul className="area-items">{a.items.map(i => <li key={i}>{i}</li>)}</ul>
+            <div className="area-side">
+              <p className="pen big">{a.deadline}</p>
+              <dl><dt>Ryczałt za sprawę</dt><dd>od {a.from}</dd></dl>
+              <p className="area-story"><b>Z ostatnich spraw.</b> {a.story}</p>
+              <a className="link" href={href(`/kontakt/?sprawa=${a.slug}`)}>Opisz nam swoją sprawę</a>
             </div>
-            <aside className="side" style={{ justifyContent: 'center' }}><Note>{c.note}</Note></aside>
-          </div>
-        </section>
-      ))}
+          </article>
+        ))}
+        <p className="quiet note-bottom">Ryczałt to jedna cena za całą sprawę w pierwszej instancji. Opłaty sądowe płaci się osobno, podajemy je w planie przed podpisaniem pełnomocnictwa. Opisujemy sprawy za zgodą klientów i bez nazwisk. Każda sprawa jest inna, więc to przykład, nie obietnica.</p>
+      </div></section>
     </>
   );
 }

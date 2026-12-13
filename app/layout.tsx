@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource/libre-caslon-display/400.css';
-import '@fontsource/libre-caslon-text/400.css';
-import '@fontsource/libre-caslon-text/400-italic.css';
-import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/public-sans/index.css';
+import '@fontsource/tinos/400.css';
+import '@fontsource/tinos/700.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/kalam/400.css';
 import './globals.css';
-import { LANG_BOOT } from '@/components/Lang';
-import { Footer, Header, Reveal } from '@/components/chrome';
-import { BASE } from '@/lib/base';
+import { Footer, Header } from '@/components/chrome';
+import { BASE, LANG_BOOT } from '@/lib/base';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.com'),
-  title: { default: 'Lipińska Kruk · kancelaria adwokacka, Kraków', template: '%s · Lipińska Kruk' },
-  description: 'Rozwody, spadki, umowy, spory z pracodawcą. Prawo, napisane tak, żeby dało się je przeczytać. Pierwsza rozmowa 30 minut, bezpłatnie.',
+  title: { default: 'Lipińska Kruk, kancelaria adwokacka w Krakowie', template: '%s, Lipińska Kruk' },
+  description: 'Rozwody, spadki, praca, mieszkania, komornik. Przyszło pismo? Wyślij zdjęcie, w dzień roboczy odpiszemy w 24 godziny, co to jest i ile masz czasu.',
   icons: { icon: `${BASE}/favicon.svg` },
-  openGraph: { title: 'Lipińska Kruk · kancelaria adwokacka', description: 'Prawo, napisane tak, żeby dało się je przeczytać.', images: [`${BASE}/img/p01.webp`] },
+  openGraph: { title: 'Lipińska Kruk, kancelaria adwokacka', description: 'Przyszło pismo. Przeczytamy je z Tobą.', images: [`${BASE}/img/p01.webp`] },
 };
-export const viewport: Viewport = { themeColor: '#F3EEE3', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#E8E3D8', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <Reveal />
       </body>
     </html>
   );

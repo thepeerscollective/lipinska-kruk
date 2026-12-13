@@ -57,8 +57,18 @@ function meta(en: boolean) {
 }
 
 let obs: MutationObserver | null = null;
+let headObs: MutationObserver | null = null;
+/** Next sets <title> after hydration, so watch the head and translate the new title too. */
+function watchTitle() {
+  headObs?.disconnect();
+  headObs = new MutationObserver(() => {
+    const cur = document.title; const t = tr(cur);
+    if (t && t !== cur) { document.documentElement.dataset.plTitle = cur; document.title = t; }
+  });
+  headObs.observe(document.head, { subtree: true, childList: true, characterData: true });
+}
 function start() {
-  apply(document.body); meta(true);
+  apply(document.body); meta(true); watchTitle();
   obs?.disconnect();
   obs = new MutationObserver(ms => {
     if (busy) return; busy = true;
@@ -71,10 +81,10 @@ function start() {
   });
   obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 }
-function stop() { obs?.disconnect(); obs = null; restore(); meta(false); }
+function stop() { obs?.disconnect(); obs = null; headObs?.disconnect(); headObs = null; restore(); meta(false); }
 
 export function getLang(): 'pl' | 'en' {
-  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pl') { localStorage.setItem('lang', q); return q; } return localStorage.getItem('lang') === 'en' ? 'en' : 'pl'; } catch { return 'pl'; }
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pl') { localStorage.setItem('lk-lang', q); return q; } return localStorage.getItem('lk-lang') === 'en' ? 'en' : 'pl'; } catch { return 'pl'; }
 }
 
 /** The switch itself. Put it in the header. */
@@ -89,7 +99,7 @@ export default function Lang({ className = '' }: { className?: string }) {
     addEventListener('popstate', fix);
     return () => removeEventListener('popstate', fix);
   }, []);
-  const set = (v: 'pl' | 'en') => { if (v === l) return; try { localStorage.setItem('lang', v); } catch { /* private mode */ } setL(v); if (v === 'en') start(); else stop(); };
+  const set = (v: 'pl' | 'en') => { if (v === l) return; try { localStorage.setItem('lk-lang', v); } catch { /* private mode */ } setL(v); if (v === 'en') start(); else stop(); };
   return (
     <span className={`lang ${className}`} role="group" aria-label="Language / Język" data-notr>
       <button type="button" aria-pressed={l === 'pl'} onClick={() => set('pl')} lang="pl">PL</button>
@@ -99,5 +109,3 @@ export default function Lang({ className = '' }: { className?: string }) {
   );
 }
 
-/** Inline in <head>: hides the page for a moment on EN visits so Polish never flashes. */
-export const LANG_BOOT = `try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||(q!=='pl'&&localStorage.getItem('lang')==='en')){document.documentElement.classList.add('tr');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('tr')},1500)}}catch(e){}`;
