@@ -23,6 +23,16 @@ export const AREAS: Area[] = [
     story: 'Nakaz zapłaty za stary abonament przyszedł na nieaktualny adres, a pierwszą wiadomością był komornik. Sąd uznał, że nakaz nie został doręczony, i sprawa wróciła do początku.' },
 ];
 
+/** The deadlines people miss, shortest first. Each points at the area that handles it. */
+export const DEADLINES: { n: string; unit: string; what: string; area: string }[] = [
+  { n: '7', unit: 'dni', what: 'na skargę na czynności komornika', area: 'kredyty' },
+  { n: '14', unit: 'dni', what: 'na sprzeciw od nakazu zapłaty', area: 'kredyty' },
+  { n: '14', unit: 'dni', what: 'zwykle na odpowiedź na pozew o rozwód', area: 'rodzina' },
+  { n: '21', unit: 'dni', what: 'na odwołanie od wypowiedzenia umowy o pracę', area: 'praca' },
+  { n: '6', unit: 'miesięcy', what: 'na odrzucenie spadku z długami', area: 'spadki' },
+  { n: '0', unit: 'dni', what: 'na poprawki w umowie deweloperskiej po podpisie u notariusza, więc czytamy ją wcześniej', area: 'umowy' },
+];
+
 /** One real-looking case, page by page: what happened and what the client got that day. */
 export const FILE = [
   { d: '3 marca', t: 'Pierwsza rozmowa', p: '30 minut przy kawie. Pani M. chce rozwodu, mąż też, jest dwoje dzieci i wspólne mieszkanie.', you: 'Wiesz, że masz sprawę i że to raczej rozwód bez orzekania o winie.' },

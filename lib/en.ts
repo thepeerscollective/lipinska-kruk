@@ -2,10 +2,37 @@
 /* eslint-disable */
 // Polish to English for the PL / EN switch. The sample letters themselves stay in Polish (data-notr).
 export const RULES: [RegExp, any][] = [
+  [/^zakreślone (\d+) z (\d+)$/, 'marked $1 of $2'],
+  [/^(\d+) dni$/, '$1 days'],
+  [/^od (.+ zł)$/, 'from $1'],
   [/^[^,]+(, [^,]+)+$/, (m, T) => { const parts = m[0].split(', '); const t = parts.map(x => DICT[x]); return t.every(Boolean) ? t.join(', ') : m[0]; }],
 ];
 
 export const DICT: Record<string, string> = {
+"Wybierz, co leży na Twoim stole, i przewijaj. Zakreślamy to, co ważne, i piszemy obok, co to naprawdę znaczy.": "Pick the one on your table and scroll. We mark what matters and write next to it what it really means.",
+"przewiń w dół": "scroll down",
+"przeczytane": "read",
+"pokaż od razu": "show it all now",
+"Na marginesie": "In the margin",
+"to dopiero początek sprawy": "this is only the start of the case",
+"na sprzeciw, liczone od dnia odbioru listu": "to object, counted from the day you pick up the letter",
+"na odpowiedź na pozew, od dnia doręczenia": "to answer the petition, from the day it’s delivered",
+"na odwołanie do sądu pracy, od dnia doręczenia": "to appeal to the labour court, from the day it’s delivered",
+"na skargę na komornika, od dnia doręczenia zawiadomienia": "to complain about the bailiff, from the day the notice is delivered",
+"Terminy, które najłatwiej przegapić": "The deadlines people miss",
+"Prowadzimy sprawy osób prywatnych, nie firm. W każdej jest jeden termin, po którym robi się naprawdę trudno.": "We work for private people, not companies. Every case has one deadline after which things get really hard.",
+"dni": "days",
+"miesięcy": "months",
+"na skargę na czynności komornika": "to complain about what the bailiff did",
+"na sprzeciw od nakazu zapłaty": "to object to a payment order",
+"zwykle na odpowiedź na pozew o rozwód": "usually, to answer a divorce petition",
+"na odwołanie od wypowiedzenia umowy o pracę": "to appeal a dismissal",
+"na odrzucenie spadku z długami": "to refuse an inheritance with debts",
+"na poprawki w umowie deweloperskiej po podpisie u notariusza, więc czytamy ją wcześniej": "to fix a developer contract once it’s signed at the notary, so we read it before",
+"Albo zadzwoń:": "Or call:",
+". Pierwsza rozmowa trwa 30 minut i nic nie kosztuje.": ". The first talk takes 30 minutes and costs nothing.",
+"Wrzuć tu zdjęcie pisma": "Drop a photo of the letter here",
+"zdjęcie z telefonu albo PDF, przejdziesz do formularza": "a phone photo or a PDF, this takes you to the form",
 "Przejdź do treści": "Skip to content",
 "kancelaria adwokacka": "law office",
 "Sprawy, które prowadzimy": "Cases we take",

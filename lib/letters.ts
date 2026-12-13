@@ -4,6 +4,8 @@ export type Chunk = string | [string, string, number?];
 export type LetterT = {
   id: string; pick: string; from: string; sender: string[]; stamp: string; sig: string; date: string;
   title: string; body: Chunk[]; notes: string[]; top: string;
+  /** the deadline, big, at the end of reading */
+  days: string; what: string;
 };
 
 export const LETTERS: LetterT[] = [
@@ -31,6 +33,7 @@ export const LETTERS: LetterT[] = [
       'jedno pismo i nakaz przestaje działać. potem zwykła rozprawa',
     ],
     top: 'nakaz to jeszcze nie wyrok',
+    days: '14 dni', what: 'na sprzeciw, liczone od dnia odbioru listu',
   },
   {
     id: 'pozew', pick: 'Odpis pozwu o rozwód', from: 'z sądu',
@@ -51,7 +54,8 @@ export const LETTERS: LetterT[] = [
       'tu piszesz, czy się zgadzasz i co z dziećmi',
       'bez winy zwykle wystarcza jedna rozprawa',
     ],
-    top: 'masz 14 dni, ale to nie wyrok',
+    top: 'to dopiero początek sprawy',
+    days: '14 dni', what: 'na odpowiedź na pozew, od dnia doręczenia',
   },
   {
     id: 'praca', pick: 'Wypowiedzenie umowy', from: 'od pracodawcy',
@@ -75,6 +79,7 @@ export const LETTERS: LetterT[] = [
       '21 dni, nie miesiąc',
     ],
     top: 'to da się podważyć',
+    days: '21 dni', what: 'na odwołanie do sądu pracy, od dnia doręczenia',
   },
   {
     id: 'komornik', pick: 'Pismo od komornika', from: 'od komornika',
@@ -96,5 +101,6 @@ export const LETTERS: LetterT[] = [
       'na skargę jest tylko 7 dni',
     ],
     top: 'komornik to nie koniec rozmowy',
+    days: '7 dni', what: 'na skargę na komornika, od dnia doręczenia zawiadomienia',
   },
 ];

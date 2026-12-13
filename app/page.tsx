@@ -1,41 +1,32 @@
-import Letter from '@/components/Letter';
+import Reader from '@/components/Reader';
 import { Img } from '@/components/ui';
-import { AREAS, FILE, PARTNERS } from '@/lib/data';
+import { AREAS, DEADLINES, FILE, PARTNERS } from '@/lib/data';
 import { PHONE, href, tel } from '@/lib/base';
 
 export default function Home() {
   return (
     <>
-      <section className="hero"><div className="wrap hero-in">
-        <div className="hero-text">
-          <h1>Przyszło pismo. Przeczytamy je z Tobą.</h1>
-          <p className="lead">Z sądu, od komornika, od pracodawcy. Wybierz, co leży na Twoim stole, a pokażemy, co naprawdę jest w środku i ile masz czasu.</p>
-          <div className="row">
-            <a className="btn b-ink" href={href('/kontakt/')}>Wyślij nam swoje pismo</a>
-            <a className="link" href={tel(PHONE)}>{PHONE}</a>
-          </div>
-          <p className="quiet">Pierwsza rozmowa trwa 30 minut i nic nie kosztuje.</p>
-        </div>
-        <Letter />
-      </div></section>
+      <Reader />
 
       <section className="sec"><div className="wrap">
-        <div className="sec-head"><h2>Z czym ludzie do nas przychodzą</h2><p className="lead">Prowadzimy sprawy osób prywatnych, nie firm. Przy każdej sprawie jest termin, który najłatwiej przegapić.</p></div>
-        <ul className="areas">
-          {AREAS.map(a => (
-            <li key={a.slug}>
-              <a href={href(`/sprawy/#${a.slug}`)}>
-                <h3>{a.title}</h3>
-                <p className="a-items">{a.items.slice(0, 3).join(', ')}</p>
-                <p className="a-dl pen">{a.deadline}</p>
-                <p className="a-from">od {a.from}</p>
-              </a>
-            </li>
-          ))}
+        <div className="sec-head"><h2>Terminy, które najłatwiej przegapić</h2><p className="lead">Prowadzimy sprawy osób prywatnych, nie firm. W każdej jest jeden termin, po którym robi się naprawdę trudno.</p></div>
+        <ul className="dl">
+          {DEADLINES.map(d => {
+            const a = AREAS.find(x => x.slug === d.area)!;
+            return (
+              <li key={d.what}>
+                <a href={href(`/sprawy/#${a.slug}`)}>
+                  <span className="dl-n"><b>{d.n}</b>{d.unit}</span>
+                  <span className="dl-what">{d.what}</span>
+                  <span className="dl-area">{a.title}<i>od {a.from}</i></span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div></section>
 
-      <section className="sec desk-bg"><div className="wrap file-wrap">
+      <section className="sec file-bg"><div className="wrap file-wrap">
         <div className="file-text">
           <h2>Jedna sprawa, od pierwszej kawy do wyroku</h2>
           <p className="lead">Rozwód pani M., opisany za jej zgodą. Na marginesie: co dostała od nas po każdym kroku.</p>
@@ -75,9 +66,11 @@ export default function Home() {
         <div>
           <h2>Masz pismo na stole?</h2>
           <p className="lead">Zrób zdjęcie i wyślij. W dzień roboczy odpiszemy w ciągu 24 godzin: co to jest, ile masz czasu i czy potrzebujesz adwokata. Za tę odpowiedź nic nie płacisz.</p>
-          <div className="row"><a className="btn b-paper" href={href('/kontakt/')}>Wyślij zdjęcie pisma</a><a className="link" href={tel(PHONE)}>{PHONE}</a></div>
+          <p className="quiet">Albo zadzwoń: <a className="link" href={tel(PHONE)}>{PHONE}</a>. Pierwsza rozmowa trwa 30 minut i nic nie kosztuje.</p>
         </div>
-        <Img n="p08" alt="Brama kamienicy przy ulicy Wielopole 8" className="cta-ph" />
+        <a className="slot" href={href('/kontakt/')}>
+          <span className="slot-in"><b>Wrzuć tu zdjęcie pisma</b><span>zdjęcie z telefonu albo PDF, przejdziesz do formularza</span></span>
+        </a>
       </div></section>
     </>
   );
