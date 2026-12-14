@@ -10,7 +10,9 @@ export const RULES: [RegExp, any][] = [
 
 export const DICT: Record<string, string> = {
 "Wybierz, co leży na Twoim stole, i przewijaj. Zakreślamy to, co ważne, i piszemy obok, co to naprawdę znaczy.": "Pick the one on your table and scroll. We mark what matters and write next to it what it really means.",
-"przewiń w dół": "scroll down",
+"Wybierz, co leży na Twoim stole. Zakreślamy to, co ważne, i piszemy obok, co to znaczy po ludzku.": "Pick the one on your table. We mark what matters and write next to it what it means in plain words.",
+"dalej": "next",
+"od nowa": "again",
 "przeczytane": "read",
 "pokaż od razu": "show it all now",
 "Na marginesie": "In the margin",

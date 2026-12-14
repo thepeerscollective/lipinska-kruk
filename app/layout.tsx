@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   icons: { icon: `${BASE}/favicon.svg` },
   openGraph: { title: 'Lipińska Kruk, kancelaria adwokacka', description: 'Przyszło pismo. Przeczytamy je z Tobą.', images: [`${BASE}/img/p01.webp`] },
 };
-export const viewport: Viewport = { themeColor: '#121212', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#2B3F8C', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
