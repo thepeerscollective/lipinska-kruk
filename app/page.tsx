@@ -24,6 +24,7 @@ export default function Home() {
             );
           })}
         </ul>
+        <p className="gl-more">Pismo pełne słów, których nie rozumiesz? Zajrzyj do <a className="link" href={href('/slownik/')}>słownika z prawniczego na ludzki</a>.</p>
       </div></section>
 
       <section className="sec file-bg"><div className="wrap file-wrap">

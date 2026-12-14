@@ -54,3 +54,24 @@ export const OFFICE = [
   { img: 'p06', name: 'Karolina Wójcik', role: 'sekretariat, terminy, pierwszy telefon', alt: 'Karolina Wójcik przy biurku z zieloną lampą' },
   { img: 'p07', name: 'Tomasz Bielak', role: 'rozliczenia i faktury', alt: 'Tomasz Bielak przegląda dokumenty przy biurku' },
 ];
+
+/** Court words, crossed out and written plainly. `w` is the word, `plain` what people actually mean by it, `def` the short explanation. */
+export const GLOSSARY: { w: string; plain: string; def: string }[] = [
+  { w: 'Alimenty', plain: 'ile drugi rodzic dokłada do życia dziecka', def: 'Pieniądze na utrzymanie, zwykle dziecka. Płaci się je co miesiąc, do ustalonego dnia.' },
+  { w: 'Apelacja', plain: 'nie zgadzam się, niech sprawdzi to inny sąd', def: 'Odwołanie od wyroku do sądu wyższej instancji. Masz na nią 14 dni od doręczenia wyroku z uzasadnieniem.' },
+  { w: 'Doręczenie', plain: 'dzień, od którego liczy się termin', def: 'Dzień, w którym odbierasz list z sądu. Jeśli go nie odbierzesz, po 14 dniach od pierwszego awizo list i tak uznaje się za doręczony.' },
+  { w: 'Komornik', plain: 'ten, kto ściąga dług, jeśli nie zapłacisz', def: 'Urzędnik, który na podstawie tytułu wykonawczego ściąga dług: z pensji, konta albo majątku.' },
+  { w: 'Kurator', plain: 'ktoś, kogo wyznacza sąd, żeby czegoś pilnował', def: 'Osoba wyznaczona przez sąd, na przykład do nadzoru nad kontaktami z dzieckiem albo do reprezentowania kogoś, kogo nie da się znaleźć.' },
+  { w: 'Mediacja', plain: 'rozmowa przy stole zamiast wojny w sądzie', def: 'Rozmowa stron z neutralnym mediatorem. Ugoda zatwierdzona przez sąd działa jak wyrok.' },
+  { w: 'Nakaz zapłaty', plain: 'ktoś twierdzi, że jesteś mu winny, a sąd na razie mu uwierzył', def: 'Decyzja sądu bez rozprawy, że masz komuś zapłacić. Możesz wnieść sprzeciw w 14 dni.' },
+  { w: 'Odpis', plain: 'kopia, którą dostaje druga strona', def: 'Kopia pisma, którą sąd wysyła drugiej stronie sprawy, na przykład odpis pozwu.' },
+  { w: 'Pełnomocnictwo', plain: 'zgoda, żeby adwokat chodził do sądu za Ciebie', def: 'Dokument, w którym pozwalasz adwokatowi działać w Twoim imieniu w konkretnej sprawie.' },
+  { w: 'Pozew', plain: 'list do sądu, od którego zaczyna się sprawa', def: 'Pismo, które zaczyna sprawę w sądzie. Opisuje, czego ktoś chce i dlaczego.' },
+  { w: 'Prawomocny', plain: 'koniec, odwołać się już nie da', def: 'Wyrok, którego nie da się już zaskarżyć. Od tego momentu trzeba go wykonać.' },
+  { w: 'Ryczałt', plain: 'jedna cena za całość', def: 'Wynagrodzenie ustalone z góry za całą sprawę. Nie płacisz osobno za każdy telefon czy pismo.' },
+  { w: 'Sprzeciw', plain: 'nie zgadzam się z nakazem', def: 'Pismo przeciw nakazowi zapłaty, składane w 14 dni od doręczenia. Nakaz przestaje działać i sprawa idzie na zwykłą rozprawę.' },
+  { w: 'Sygnatura', plain: 'numer Twojej sprawy w sądzie', def: 'Oznaczenie sprawy, na przykład I C 412/26. Podajesz je w każdym piśmie i przy każdym telefonie do sądu.' },
+  { w: 'Tytuł wykonawczy', plain: 'papier, z którym komornik może zacząć działać', def: 'Wyrok albo nakaz zapłaty z klauzulą wykonalności, czyli pieczątką sądu, że wolno go ściągać.' },
+  { w: 'Uzasadnienie', plain: 'dlaczego sąd tak zdecydował', def: 'Pisemne wyjaśnienie wyroku. Trzeba o nie poprosić w 7 dni od ogłoszenia wyroku, jeśli chcesz złożyć apelację.' },
+  { w: 'Zachowek', plain: 'nawet jeśli testament Cię pominął, coś Ci się należy', def: 'Pieniądze dla najbliższych pominiętych w testamencie: połowa udziału, który by dostali bez testamentu, a dla osoby niepełnoletniej albo trwale niezdolnej do pracy dwie trzecie.' },
+];

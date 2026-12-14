@@ -275,3 +275,21 @@ legend { font-size: 15px; color: var(--dim); margin-bottom: 10px; }
   .office li { grid-template-columns: 96px 1fr; gap: 16px; }
   .foot-grid { grid-template-columns: 1fr; }
 }
+
+/* glossary: legal word crossed out, plain words in red pen */
+.gl-search { display: grid; gap: 8px; max-width: 460px; margin-bottom: 36px; }
+.gl-search label { font: 400 13px var(--type); color: var(--dim); }
+.gl-search input { padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); font-size: 18px; }
+.gl-search ::placeholder { color: #A19E95; }
+.gl { list-style: none; border-top: 2px solid var(--ink); }
+.gl li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.gl-w { font: 400 clamp(30px, 3vw, 46px)/1.15 var(--display); }
+.gl-w s { text-decoration: line-through 3px var(--red); text-decoration-skip-ink: none; background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 72% / 100% 40%; padding: 0 4px; margin-left: -4px; }
+.gl-w .pen { font-size: .62em; display: inline-block; transform: rotate(-1.5deg); margin-left: 10px; }
+.gl-def { font-size: 16.5px; color: var(--dim); max-width: 34em; }
+.gl-none { padding: 24px 0; }
+.gl-more { margin-top: 32px; font-size: 18px; }
+@media (max-width: 900px) {
+  .gl li { grid-template-columns: 1fr; gap: 6px; }
+  .gl-w .pen { display: block; margin: 4px 0 0; }
+}

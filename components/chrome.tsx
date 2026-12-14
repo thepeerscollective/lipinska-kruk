@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ADDRESS, HOURS, MAIL, PHONE, href, tel } from '@/lib/base';
 
-const NAV: [string, string][] = [['/sprawy/', 'Sprawy, które prowadzimy'], ['/zespol/', 'Zespół'], ['/kontakt/', 'Kontakt']];
+const NAV: [string, string][] = [['/sprawy/', 'Sprawy, które prowadzimy'], ['/slownik/', 'Słownik'], ['/zespol/', 'Zespół'], ['/kontakt/', 'Kontakt']];
 
 export function Header() {
   const path = usePathname() ?? '';
@@ -27,7 +27,7 @@ export function Footer() {
       <div className="foot-grid">
         <div><p className="logo"><b>Lipińska Kruk</b><span>kancelaria adwokacka</span></p>
           <p>{ADDRESS}<br />{HOURS}<br /><a href={tel(PHONE)}>{PHONE}</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p></div>
-        <ul><li><a href={href('/sprawy/')}>Sprawy, które prowadzimy</a></li><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/kontakt/')}>Kontakt</a></li><li><a href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></li></ul>
+        <ul><li><a href={href('/sprawy/')}>Sprawy, które prowadzimy</a></li><li><a href={href('/slownik/')}>Słownik z prawniczego na ludzki</a></li><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/kontakt/')}>Kontakt</a></li><li><a href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></li></ul>
         <p className="foot-small">Adw. Anna Lipińska i adw. Michał Kruk są członkami Izby Adwokackiej w Krakowie. Wszystko, co nam powiesz, jest objęte tajemnicą adwokacką, także gdy nie zdecydujesz się na współpracę.</p>
       </div>
       <p className="foot-bottom">© {new Date().getFullYear()}, koncept: peers collective</p>
