@@ -44,9 +44,9 @@ export const FILE = [
 
 export const PARTNERS = [
   { img: 'p02', name: 'adw. Anna Lipińska', sign: 'A. Lipińska', role: 'prawo rodzinne i spadkowe', since: 'adwokatka od 2009, mediatorka sądowa',
-    line: 'Najczęściej słyszę: szkoda, że nie przyszłam wcześniej. Przyjdź wcześniej.', alt: 'Adwokatka Anna Lipińska przy biurku w kancelarii' },
+    line: 'Prowadzi rozwody, alimenty i spadki. Mediacje robi w tej samej sali, w której pijesz u nas kawę.', alt: 'Adwokatka Anna Lipińska przy biurku w kancelarii' },
   { img: 'p03', name: 'adw. Michał Kruk', sign: 'M. Kruk', role: 'prawo pracy, umowy i mieszkania', since: 'adwokat od 2012, wcześniej w dziale prawnym dewelopera',
-    line: 'Umowę czyta się przed podpisem. Po podpisie czyta się wyrok.', alt: 'Adwokat Michał Kruk przy oknie kancelarii' },
+    line: 'Czyta umowy o pracę i umowy deweloperskie, zanim je podpiszesz. Wcześniej sam pisał je po stronie dewelopera.', alt: 'Adwokat Michał Kruk przy oknie kancelarii' },
 ];
 
 export const OFFICE = [
